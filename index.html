@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressing Express - Lubumbashi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#F2F6F9;color:#1a1a1a}
+header{background:#0F2A44;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:20px} header b span{color:#00BFA6}
+nav{display:flex;gap:6px;background:#0F2A44;padding:0 10px 12px;overflow-x:auto}
+nav button{border:0;background:#1e3a5a;color:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+nav button.active{background:#00BFA6;color:#0F2A44;font-weight:bold}
+.page{display:none;padding:16px;max-width:900px;margin:auto}
+.page.active{display:block}
+.hero{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.hero img{width:100%;height:220px;object-fit:cover;display:block}
+.hero div{padding:16px}
+.hero h1{font-size:26px;color:#0F2A44}
+.hero p{color:#555;margin:8px 0 14px;line-height:1.5}
+.btn{background:#00BFA6;border:0;padding:12px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn2{background:#0F2A44;color:#fff;border:0;padding:10px 14px;border-radius:10px;cursor:pointer}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);text-align:center}
+.card h2{font-size:28px;color:#0F2A44} .card small{color:#777}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.service img{width:100%;height:130px;object-fit:cover}
+.service div{padding:12px} .service b{color:#0F2A44}
+.price{color:#00BFA6;font-weight:bold;margin-top:6px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.form{background:#fff;padding:16px;border-radius:14px;margin:12px 0}
+.item{background:#fff;padding:14px;border-radius:14px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.Reservation{background:#FFF3CD} .Collecte{background:#D1ECF1} .Lavage{background:#D4EDDA} .Prêt{background:#FFE0B2} .Livraison{background:#E2E3FF} .Livré{background:#C8E6C9}
+.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.gallery img{width:100%;height:90px;object-fit:cover;border-radius:10px}
+footer{text-align:center;color:#888;padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header><b>PRESSING <span>EXPRESS</span></b><span>📍 Lubumbashi</span></header>
+<nav>
+<button class="active" onclick="show('accueil',this)">🏠 Accueil</button>
+<button onclick="show('dashboard',this)">📊 Tableau de bord</button>
+<button onclick="show('commandes',this)">🧺 Commandes</button>
+<button onclick="show('clients',this)">👥 Clients</button>
+<button onclick="show('services',this)">💧 Services</button>
+</nav>
+
+<!-- ACCUEIL -->
+<div id="accueil" class="page active">
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=900&q=80" alt="Pressing">
+<div><h1>Ton linge propre, sans te déplacer.</h1><p>Réserve depuis ton téléphone. On vient chercher ton linge chez toi, on le lave, on te le ramène. À chaque étape, tu reçois un message WhatsApp.</p>
+<button class="btn" onclick="show('commandes',document.querySelectorAll('nav button')[2])">+ Nouvelle Commande</button>
+<button class="btn2" onclick="show('services',document.querySelectorAll('nav button')[4])">Voir les Services</button></div>
+</div>
+<div class="cards">
+<div class="card"><h2>🚚</h2><b>Collecte à domicile</b><br><small>Par créneau, chez toi</small></div>
+<div class="card"><h2>💬</h2><b>Suivi WhatsApp</b><br><small>À chaque étape - 0979555762</small></div>
+<div class="card"><h2>⚡</h2><b>Rapide 24-48h</b><br><small>Lavage + Repassage</small></div>
+<div class="card"><h2>✅</h2><b>Sans ticket papier</b><br><small>Tout est enregistré</small></div>
+</div>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=600&q=80">
+<img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600&q=80">
+<img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=600&q=80">
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+<h2>📊 Tableau de bord du Gérant</h2>
+<div class="cards">
+<div class="card"><small>Total Commandes</small><h2 id="statTotal">0</h2></div>
+<div class="card"><small>En cours</small><h2 id="statCours">0</h2></div>
+<div class="card"><small>Prêtes</small><h2 id="statPret">0</h2></div>
+<div class="card"><small>Livrées</small><h2 id="statLivre">0</h2></div>
+</div>
+<div class="card"><small>Chiffre d'affaires estimé</small><h2 id="statArgent">0 CDF</h2><p style="color:#777;margin-top:6px">Mis à jour automatiquement</p></div>
+</div>
+
+<!-- COMMANDES -->
+<div id="commandes" class="page">
+<h2>🧺 Commandes</h2>
+<div class="form">
+<h3>+ Nouvelle commande</h3>
+<input id="nomCmd" placeholder="Nom du client ex: Ruben Beya">
+<select id="serviceCmd"><option>Lavage + Repassage - 5000 CDF</option><option>Repassage seul - 3000 CDF</option><option>Nettoyage à sec - 12000 CDF</option><option>Draps / Couettes - 15000 CDF</option></select>
+<input id="adresseCmd" placeholder="Adresse de collecte ex: Av. Kamanyola, Lubumbashi">
+<input id="dateCmd" type="date">
+<select id="statutCmd"><option>Reservation</option><option>Collecte</option><option>Lavage</option><option>Prêt</option><option>Livraison</option><option>Livré</option></select>
+<button class="btn" style="width:100%" onclick="ajouterCommande()">Enregistrer la commande</button>
+</div>
+<div id="listeCommandes"></div>
+</div>
+
+<!-- CLIENTS -->
+<div id="clients" class="page">
+<h2>👥 Clients</h2>
+<div class="form">
+<input id="nomClient" placeholder="Nom complet">
+<input id="telClient" placeholder="Téléphone / WhatsApp ex: 0979555762">
+<input id="quartierClient" placeholder="Quartier ex: Kenya, Lubumbashi">
+<button class="btn" style="width:100%" onclick="ajouterClient()">Ajouter le client</button>
+</div>
+<div id="listeClients"></div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" class="page">
+<h2>💧 Nos Services & Tarifs</h2>
+<div class="grid">
+<div class="service"><img src="https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600&q=80"><div><b>Lavage + Repassage</b><p>Lavage, séchage, repassage soigné</p><div class="price">5 000 CDF / kg</div></div></div>
+<div class="service"><img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=600&q=80"><div><b>Repassage seul</b><p>Pour tes chemises et costumes</p><div class="price">3 000 CDF / kg</div></div></div>
+<div class="service"><img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=600&q=80"><div><b>Nettoyage à sec</b><p>Costumes, robes, tissus délicats</p><div class="price">12 000 CDF / pièce</div></div></div>
+<div class="service"><img src="https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=600&q=80"><div><b>Draps & Couettes</b><p>Grand linge, couettes, rideaux</p><div class="price">15 000 CDF / pièce</div></div></div>
+</div>
+<div class="form"><h3>📞 Commander par WhatsApp - 0979555762</h3><p>Envoie : Nom + Service + Adresse. On te rappelle pour le créneau de collecte.</p><button class="btn" onclick="window.open('https://wa.me/243979555762?text=Bonjour Pressing Express, je veux reserver','_blank')">Ouvrir WhatsApp</button></div>
+</div>
+
+<footer>Pressing Express © 2026 - Lubumbashi, Haut-Katanga<br>Conçu par Ruben Beya - TFC - Tel : 0979555762</footer>
+
+<script>
+let commandes = JSON.parse(localStorage.getItem('cmds')||'[]');
+let clients = JSON.parse(localStorage.getItem('clients')||'[]');
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function prixDu(s){if(s.includes('5000'))return 5000;if(s.includes('3000'))return 3000;if(s.includes('12000'))return 12000;return 15000}
+function ajouterCommande(){
+let n=document.getElementById('nomCmd').value.trim();if(!n){alert('Mets le nom du client');return}
+let c={nom:n,service:document.getElementById('serviceCmd').value,adresse:document.getElementById('adresseCmd').value,date:document.getElementById('dateCmd').value||new Date().toLocaleDateString(),statut:document.getElementById('statutCmd').value,prix:prixDu(document.getElementById('serviceCmd').value)};
+commandes.unshift(c);localStorage.setItem('cmds',JSON.stringify(commandes));afficher();alert('Commande enregistrée ! Message WhatsApp : Bonjour '+n+', votre commande est en '+c.statut);
+document.getElementById('nomCmd').value='';document.getElementById('adresseCmd').value='';
+}
+function ajouterClient(){
+let n=document.getElementById('nomClient').value.trim();if(!n){alert('Mets le nom');return}
+clients.unshift({nom:n,tel:document.getElementById('telClient').value,quartier:document.getElementById('quartierClient').value});localStorage.setItem('clients',JSON.stringify(clients));afficher();document.getElementById('nomClient').value='';document.getElementById('telClient').value='';document.getElementById('quartierClient').value='';
+}
+function changerStatut(i,s){commandes[i].statut=s;localStorage.setItem('cmds',JSON.stringify(commandes));afficher()}
+function supprimerCmd(i){if(confirm('Supprimer ?')){commandes.splice(i,1);localStorage.setItem('cmds',JSON.stringify(commandes));afficher()}}
+function supprimerClient(i){clients.splice(i,1);localStorage.setItem('clients',JSON.stringify(clients));afficher()}
+function afficher(){
+let html='';if(commandes.length==0)html='<p style="text-align:center;color:#888;padding:20px">Aucune commande pour le moment. Crée ta première commande ci-dessus.</p>';
+commandes.forEach((c,i)=>{html+=`<div class="item"><div><b>${c.nom}</b><br><small>${c.service}<br>📍 ${c.adresse||'-'} • 📅 ${c.date} • ${c.prix} CDF</small><br><span class="badge ${c.statut}">${c.statut}</span></div><div style="display:flex;flex-direction:column;gap:6px"><select onchange="changerStatut(${i},this.value)"><option ${c.statut=='Reservation'?'selected':''}>Reservation</option><option ${c.statut=='Collecte'?'selected':''}>Collecte</option><option ${c.statut=='Lavage'?'selected':''}>Lavage</option><option ${c.statut=='Prêt'?'selected':''}>Prêt</option><option ${c.statut=='Livraison'?'selected':''}>Livraison</option><option ${c.statut=='Livré'?'selected':''}>Livré</option></select><button class="btn2" onclick="supprimerCmd(${i})">Supprimer</button></div></div>`});
+document.getElementById('listeCommandes').innerHTML=html;
+let ch='';if(clients.length==0)ch='<p style="text-align:center;color:#888;padding:20px">Aucun client. Ajoute ton premier client.</p>';
+clients.forEach((cl,i)=>{ch+=`<div class="item"><div><b>${cl.nom}</b><br><small>📞 ${cl.tel||'-'}<br>📍 ${cl.quartier||'-'}</small></div><button class="btn2" onclick="supprimerClient(${i})">Supprimer</button></div>`});
+document.getElementById('listeClients').innerHTML=ch;
+document.getElementById('statTotal').innerText=commandes.length;
+document.getElementById('statCours').innerText=commandes.filter(c=>['Reservation','Collecte','Lavage'].includes(c.statut)).length;
+document.getElementById('statPret').innerText=commandes.filter(c=>c.statut=='Prêt').length;
+document.getElementById('statLivre').innerText=commandes.filter(c=>c.statut=='Livré').length;
+let total=commandes.reduce((a,c)=>a+(c.prix||0),0);
+document.getElementById('statArgent').innerText=total.toLocaleString()+' CDF';
+}
+afficher();
+</script>
+</body>
+</html>
