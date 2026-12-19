@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pressing Express</title>
+<style>body{font-family:Arial;padding:15px}nav a{margin-right:10px;font-weight:bold}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}button{padding:10px;background:#007bff;color:#fff;border:0;border-radius:5px}.page{display:none}.page.active{display:block}</style></head>
+<body>
+<h1>🧺 Pressing Express</h1>
+<nav><a href="#" onclick="show('accueil')">Accueil</a><a href="#" onclick="show('dashboard')">Tableau de bord</a><a href="#" onclick="show('commandes')">Commandes</a><a href="#" onclick="show('clients')">Clients</a></nav><hr>
+
+<div id="accueil" class="page active">
+<h2>Bienvenue</h2><p>Application de gestion de pressing - Commandes, Clients, Livraisons, Paiements.</p>
+<button onclick="show('dashboard')">Entrer dans l'application -></button>
+<p><b>Projet TFC - PHP / MVC / MySQL</b><br>Code source : github.com/ruben2-beya/Pressing-Express</p>
+</div>
+
+<div id="dashboard" class="page">
+<h2>Tableau de bord</h2>
+<p>En cours : 12 | Prêtes : 5 | Livrées : 20 | Total clients : 3</p>
+<button onclick="show('commandes')">Voir commandes</button>
+<button onclick="show('clients')">Voir clients</button>
+</div>
+
+<div id="commandes" class="page">
+<h2>Commandes</h2>
+<table><tr><th>N°</th><th>Client</th><th>Article</th><th>Statut</th></tr>
+<tr><td>1</td><td>Adiel Mulenda</td><td>Chemise</td><td>en_cours</td></tr>
+<tr><td>2</td><td>Ruben Beya</td><td>Costume</td><td>prêt</td></tr>
+<tr><td>3</td><td>Sarah</td><td>Robe</td><td>livré</td></tr></table>
+</div>
+
+<div id="clients" class="page">
+<h2>Clients</h2><ul><li>Adiel Mulenda - 0970000000</li><li>Ruben Beya - 0980000000</li><li>Sarah - 0990000000</li></ul>
+</div>
+
+<script>function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}</script>
+</body></html>
